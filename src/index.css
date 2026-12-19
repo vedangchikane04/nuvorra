@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #F6F3EC;
+  --color-surface: #FFFFFF;
+  --color-charcoal: #20221F;
+  --color-charcoal-soft: #313430;
+  --color-sage: #87917D;
+  --color-sage-dark: #5C6553;
+  --color-sage-tint: #EEF1EB;
+  --color-bronze: #AD805C;
+  --color-bronze-dark: #8B6342;
+  --color-bronze-tint: #F5ECE4;
+  --color-stone: #E7E2D8;
+  --color-stone-light: #EFECE5;
+  --color-muted: #66685F;
+
+  --font-serif: "Cormorant Garamond", "Georgia", "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-ivory);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-ivory);
+    color: var(--color-charcoal);
+    overflow-x: clip;
+    accent-color: var(--color-bronze);
+  }
+
+  /* Subtle themed scrollbars for long dropdowns & order lists */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #D2CBBF transparent;
+  }
+
+  ::selection {
+    background-color: #20221F;
+    color: #F6F3EC;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-bronze);
+    outline-offset: 2px;
+  }
+
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    font-family: inherit;
+  }
+}
+
+.font-display {
+  font-family: var(--font-serif);
+}
+
+.shadow-subtle {
+  box-shadow: 0 1px 2px rgba(32, 34, 31, 0.04), 0 8px 24px -16px rgba(32, 34, 31, 0.08);
+}
+
+.shadow-panel {
+  box-shadow: 0 20px 60px -24px rgba(32, 34, 31, 0.22);
+}
+
+/* Subtle keyframes kept ultra lightweight */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleCheck {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 14px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-scale-check {
+  animation: scaleCheck 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-toast-in {
+  animation: toastIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #EFECE5 25%, #F6F3EC 50%, #EFECE5 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s ease-in-out infinite;
+}
+
+@keyframes ringSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes progressSweep {
+  from {
+    transform: scaleX(0.08);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-ring-spin {
+  animation: ringSpin 0.85s linear infinite;
+  will-change: transform;
+}
+
+.animate-progress-sweep {
+  transform-origin: left center;
+  animation: progressSweep 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform;
+}
+
+/* Hide scrollbars cleanly on horizontal chip strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media print {
+  header,
+  footer,
+  [role="status"] {
+    display: none !important;
+  }
+  html,
+  body {
+    background-color: #FFFFFF !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
