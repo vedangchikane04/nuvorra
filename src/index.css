@@ -106,11 +106,11 @@
 @keyframes toastIn {
   from {
     opacity: 0;
-    transform: translate(-50%, 14px);
+    transform: translateY(12px) scale(0.98);
   }
   to {
     opacity: 1;
-    transform: translate(-50%, 0);
+    transform: translateY(0) scale(1);
   }
 }
 

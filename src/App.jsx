@@ -46,20 +46,39 @@ function ToastBanner() {
         ? Info
         : Check;
 
+  const badgeStyles =
+    toast.tone === 'error'
+      ? 'bg-[#FDF2F0] border-[#F2CFC9] text-[#9E3A2F]'
+      : toast.tone === 'info'
+        ? 'bg-bronze-tint border-bronze/35 text-bronze-dark'
+        : 'bg-sage-tint border-sage/35 text-sage-dark';
+
+  const cardBorder =
+    toast.tone === 'error'
+      ? 'border-[#F2CFC9]'
+      : toast.tone === 'info'
+        ? 'border-bronze/30'
+        : 'border-stone';
+
   return (
     <div
       role="status"
       aria-live="polite"
-      className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-md animate-toast-in"
+      className="fixed inset-x-0 bottom-4 sm:bottom-6 z-50 px-4 flex justify-center pointer-events-none"
     >
-      <div className="bg-charcoal text-ivory border border-charcoal-soft rounded-full pl-4 pr-3 py-2.5 shadow-panel flex items-center justify-between gap-3 text-xs sm:text-[13px]">
-        <span className="flex items-center gap-2 min-w-0">
-          <Icon
-            className={`w-4 h-4 shrink-0 ${
-              toast.tone === 'error' ? 'text-[#E89B8F]' : 'text-bronze'
-            }`}
-          />
-          <span className="truncate">{toast.message}</span>
+      <div
+        className={`pointer-events-auto animate-toast-in w-full sm:w-auto max-w-md sm:max-w-xl bg-surface/95 backdrop-blur-sm text-charcoal border ${cardBorder} rounded-2xl sm:rounded-full pl-3 pr-2.5 sm:pl-3.5 sm:pr-3 py-2.5 shadow-panel flex items-center justify-between gap-3 text-xs sm:text-[13px]`}
+      >
+        <span className="flex items-center gap-2.5 min-w-0">
+          <span
+            className={`w-6 h-6 rounded-full border flex items-center justify-center shrink-0 ${badgeStyles}`}
+            aria-hidden="true"
+          >
+            <Icon className="w-3.5 h-3.5" strokeWidth={2.2} />
+          </span>
+          <span className="leading-snug text-charcoal/95 line-clamp-2 sm:line-clamp-1">
+            {toast.message}
+          </span>
         </span>
         <div className="flex items-center gap-2 shrink-0">
           {toast.action ? (
@@ -68,7 +87,7 @@ function ToastBanner() {
               onClick={() => {
                 toast.action.onClick?.();
               }}
-              className="px-2.5 py-1 rounded-full bg-bronze/20 text-bronze hover:bg-bronze hover:text-charcoal text-xs font-semibold transition-colors cursor-pointer"
+              className="px-2.5 py-1 rounded-full bg-bronze-tint border border-bronze/35 text-bronze-dark hover:bg-bronze hover:text-ivory text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
             >
               {toast.action.label}
             </button>
@@ -77,7 +96,7 @@ function ToastBanner() {
               <Link
                 to="/bag"
                 onClick={clearToast}
-                className="text-bronze hover:text-ivory underline underline-offset-4 text-xs font-medium"
+                className="text-bronze-dark hover:text-charcoal underline underline-offset-4 text-xs font-semibold whitespace-nowrap transition-colors"
               >
                 View bag
               </Link>
@@ -87,7 +106,7 @@ function ToastBanner() {
             type="button"
             onClick={clearToast}
             aria-label="Dismiss notification"
-            className="p-1 rounded-full hover:bg-white/10 transition-colors cursor-pointer"
+            className="p-1 rounded-full text-muted hover:text-charcoal hover:bg-ivory transition-colors cursor-pointer"
           >
             <X className="w-3.5 h-3.5" />
           </button>
